@@ -29,5 +29,5 @@ We <decision>.
 ## Provenance
 <!-- The originating spec is DELETED from the working tree; git history is the archive.
      Record the path so the long-form is recoverable. No live link — it won't resolve. -->
-Originating spec: `docs/superpowers/specs/<YYYY-MM-DD-name>.md` (deleted after condensing;
+Originating spec: `<path/to/spec-file.md>` (deleted after condensing;
 recover with `git log --all -- <that path>`).

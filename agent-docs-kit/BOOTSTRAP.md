@@ -4,6 +4,8 @@ How to apply this kit to a target repo, and how to keep the docs from rotting. E
 step here is runnable by a human or an agent — the optional executor (see
 `executor/skill/SKILL.md`) only automates the orchestration of these same steps.
 
+Paths like `templates/AGENTS.md` below are relative to the `agent-docs-kit/` directory.
+
 ## Bootstrap (ordered)
 
 1. **Discover.** Read the target repo before writing anything:
@@ -23,7 +25,8 @@ step here is runnable by a human or an agent — the optional executor (see
    recurring tasks.
 5. **Wire adapters** — copy the adapter templates so `CLAUDE.md`,
    `.cursor/rules/agents.mdc`, and `.github/copilot-instructions.md` all point at
-   `AGENTS.md`. Never duplicate guidance into them.
+   `AGENTS.md`. Never duplicate guidance into them. Prefer pointer files over symlinks
+   (symlinks are fragile across tools and OSes).
 6. **Self-audit** against `RUBRIC.md`; fix until passing (≥ 12/14, no zeros).
 
 ## Maintenance / freshness (treat drift as a bug)
