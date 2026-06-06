@@ -1,0 +1,9 @@
+---
+description: Follow the repo's agent guidance.
+alwaysApply: true
+---
+
+<!-- TEMPLATE: copy to TARGET repo as `.cursor/rules/agents.mdc`. Delete this comment in the generated file. -->
+
+The source of truth for agent guidance in this repo is `AGENTS.md`. Read it and follow
+it. Do not duplicate its content into rules — point here.
