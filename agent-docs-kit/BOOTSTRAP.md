@@ -2,7 +2,7 @@
 
 How to apply this kit to a target repo, and how to keep the docs from rotting. Every
 step here is runnable by a human or an agent — the optional executor (see
-`executor/skill/SKILL.md`) only automates the orchestration of these same steps.
+`SKILL.md` in this directory) only automates the orchestration of these same steps.
 
 Paths like `templates/AGENTS.md` below are relative to the `agent-docs-kit/` directory.
 

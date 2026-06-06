@@ -20,8 +20,9 @@ always-loaded `AGENTS.md` + depth on demand).
 4. Self-audit against [`RUBRIC.md`](RUBRIC.md); fix until passing (≥ 12/14, no zeros).
 
 Claude Code users can automate steps 1–4 with the optional executor —
-see [`executor/skill/SKILL.md`](executor/skill/SKILL.md). Everyone else uses the manual
-procedures in `BOOTSTRAP.md`; the kit is fully usable without the executor.
+this directory doubles as the `agent-docs-kit` skill (see [`SKILL.md`](SKILL.md)), with
+slash commands in [`executor/commands/`](executor/commands/). Everyone else uses the
+manual procedures in `BOOTSTRAP.md`; the kit is fully usable without the executor.
 
 ## What's in here
 
@@ -31,7 +32,8 @@ procedures in `BOOTSTRAP.md`; the kit is fully usable without the executor.
 | [`RUBRIC.md`](RUBRIC.md) | Seven scored (0/1/2) quality dimensions; self-audit. |
 | [`BOOTSTRAP.md`](BOOTSTRAP.md) | Apply-to-a-repo procedure + maintenance/freshness. |
 | [`templates/`](templates/) | Per-tier templates (Tier 0–5) + tool adapters. |
-| [`executor/`](executor/) | Optional Claude Code skill + slash commands. |
+| [`SKILL.md`](SKILL.md) | Optional Claude Code executor skill (this dir is the skill). |
+| [`executor/commands/`](executor/commands/) | Optional Claude Code slash commands. |
 
 ## The tiers
 
