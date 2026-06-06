@@ -1,0 +1,210 @@
+# Anchor library for the estimate-linear-issue skill.
+#
+# IMPORTANT: These initial entries are scaffolds based on the Yardstone domain.
+# Replace or refine them with real closed Linear tickets to get accurate calibration.
+# Tweak this file directly as part of skill iteration — there is no sub-command.
+
+# ---- XS (< 2h) ----
+
+- id: anchor-001
+  title: "Add new badge variant to StatusBadge component"
+  size: XS
+  area: components
+  type: feature
+  summary: "Add one new variant (color + label) to an existing badge component. Update 2-3 wireframes that use the new state. Pattern is obvious from existing variants."
+  risk_profile:
+    ambiguity: Low
+    territory: Low
+    cross_cutting: Low
+    external_verification: Low
+    architectural: Low
+
+- id: anchor-002
+  title: "Fix incorrect copy on the budget overview header"
+  size: XS
+  area: budget
+  type: bug
+  summary: "Single-string copy change in one file. Visual confirmation only; no logic affected."
+  risk_profile:
+    ambiguity: Low
+    territory: Low
+    cross_cutting: Low
+    external_verification: Low
+    architectural: Low
+
+- id: anchor-003
+  title: "Add a new icon export to icons.jsx"
+  size: XS
+  area: components
+  type: chore
+  summary: "Re-export one additional icon from lucide-react. No usage changes."
+  risk_profile:
+    ambiguity: Low
+    territory: Low
+    cross_cutting: Low
+    external_verification: Low
+    architectural: Low
+
+# ---- S (2-4h) ----
+
+- id: anchor-004
+  title: "Add a new wireframe component for an existing flow state"
+  size: S
+  area: wireframes
+  type: feature
+  summary: "Create a new wireframe page that composes existing shared components. Register in wireframe-registry, add ALL_WIREFRAMES entry, potentially update STATE_GROUPS."
+  risk_profile:
+    ambiguity: Low
+    territory: Low
+    cross_cutting: Med
+    external_verification: Low
+    architectural: Low
+
+- id: anchor-005
+  title: "Add a filter option to an existing DataTable usage"
+  size: S
+  area: data-display
+  type: feature
+  summary: "Extend one existing DataTable with an additional filter dropdown bound to mock data. No changes to shared DataTable component itself."
+  risk_profile:
+    ambiguity: Low
+    territory: Low
+    cross_cutting: Low
+    external_verification: Med
+    architectural: Low
+
+- id: anchor-006
+  title: "Bug: AgeBadge displays wrong color for >30 day items"
+  size: S
+  area: components
+  type: bug
+  summary: "Single-component bug in shared library. Fix the threshold logic, verify across the few wireframes that use AgeBadge."
+  risk_profile:
+    ambiguity: Low
+    territory: Low
+    cross_cutting: Med
+    external_verification: Low
+    architectural: Low
+
+# ---- M (4-8h) ----
+
+- id: anchor-007
+  title: "Add a budget audit-trail panel showing recent changes"
+  size: M
+  area: budget
+  type: feature
+  summary: "New panel composed from AuditTrailTimeline + a new data shape. Adds a side panel to an existing wireframe, plus mock data for ~10 audit entries."
+  risk_profile:
+    ambiguity: Med
+    territory: Low
+    cross_cutting: Med
+    external_verification: Low
+    architectural: Med
+
+- id: anchor-008
+  title: "Implement split-coding modal for multi-cost-code invoices"
+  size: M
+  area: cost-coding
+  type: feature
+  summary: "Build the SplitCodingModal with line-item rows, validation that splits sum to total, and integration with the document detail wireframe. Several edge cases to handle."
+  risk_profile:
+    ambiguity: Med
+    territory: Med
+    cross_cutting: Med
+    external_verification: Med
+    architectural: Low
+
+- id: anchor-009
+  title: "Migrate one wireframe area from inline styles to Tailwind tokens"
+  size: M
+  area: styling
+  type: refactor
+  summary: "Convert ~5 wireframes' worth of inline styles to Tailwind utility classes using the @theme tokens. Visual regression risk."
+  risk_profile:
+    ambiguity: Low
+    territory: Low
+    cross_cutting: High
+    external_verification: Med
+    architectural: Low
+
+# ---- L (8-16h) ----
+
+- id: anchor-010
+  title: "Build the daily digest email composition view + scheduling logic"
+  size: L
+  area: notifications
+  type: feature
+  summary: "New email view (DailyDigestEmail), aggregation logic for what goes in the digest, scheduling config UI, and integration across notifications + settings wireframes."
+  risk_profile:
+    ambiguity: Med
+    territory: Med
+    cross_cutting: High
+    external_verification: High
+    architectural: Med
+
+- id: anchor-011
+  title: "Add approval-workflow builder with drag-and-drop step ordering"
+  size: L
+  area: approval-workflow
+  type: feature
+  summary: "New builder UI with reorderable steps, conditional branching, and persisted workflow definitions. Several new shared sub-components."
+  risk_profile:
+    ambiguity: High
+    territory: Med
+    cross_cutting: Med
+    external_verification: Med
+    architectural: High
+
+- id: anchor-012
+  title: "Refactor the wireframe registry to support nested state groups"
+  size: L
+  area: architecture
+  type: refactor
+  summary: "Change the STATE_GROUPS data shape to allow nesting (parent state with child variants). Update all consumers including WireframeViewer tab bar."
+  risk_profile:
+    ambiguity: Med
+    territory: Low
+    cross_cutting: High
+    external_verification: Med
+    architectural: High
+
+# ---- XL (>16h) ----
+
+- id: anchor-013
+  title: "Build full draw-export lifecycle (create, review, export, lock)"
+  size: XL
+  area: export-draw
+  type: feature
+  summary: "End-to-end draw flow across 7+ wireframes, retainage logic, multi-step status transitions, and export format generation. Several stakeholders' inputs needed."
+  risk_profile:
+    ambiguity: High
+    territory: Med
+    cross_cutting: High
+    external_verification: High
+    architectural: High
+
+- id: anchor-014
+  title: "Implement GL mapping + sync engine for accounting integration"
+  size: XL
+  area: integrations
+  type: feature
+  summary: "Bidirectional mapping UI, sync status tracking, conflict resolution, and the underlying sync engine with retry/idempotency. New integration patterns."
+  risk_profile:
+    ambiguity: High
+    territory: High
+    cross_cutting: High
+    external_verification: High
+    architectural: High
+
+- id: anchor-015
+  title: "Add multi-project org support: switcher, scoping, permissions"
+  size: XL
+  area: project-setup
+  type: feature
+  summary: "Org-level data model addition, project switcher in nav, permission scoping across every wireframe area, and migration plan for existing single-project users."
+  risk_profile:
+    ambiguity: High
+    territory: Med
+    cross_cutting: High
+    external_verification: High
+    architectural: High
