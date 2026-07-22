@@ -40,9 +40,10 @@ Paths like `templates/AGENTS.md` below are relative to the `agent-docs-kit/` dir
 - **PR discipline.** Changing a subsystem updates its Tier-3 doc (add a PR-template
   checkbox).
 - **Spec lifecycle (condense).** When a feature ships, extract the spec's *load-bearing*
-  decisions into self-contained ADRs (`templates/adr.md`), then **delete the spec** from
-  the working tree. Git history is the archive; the ADR's Provenance records the path.
-  The working tree carries no implemented specs.
+  decisions into self-contained ADRs (`templates/adr.md`), then **delete the spec and the
+  plan(s) that planned it** from the working tree — staging the ADR additions and the
+  deletions together. Git history is the archive; the ADR's Provenance records the paths.
+  The working tree carries no implemented specs or plans.
 
 ## Manual equivalents of the executor verbs
 
@@ -51,4 +52,4 @@ Paths like `templates/AGENTS.md` below are relative to the `agent-docs-kit/` dir
 | `bootstrap` | Run the ordered Bootstrap steps above. |
 | `audit` | Score the docs against `RUBRIC.md`. |
 | `update` | Regenerate volatile sections (e.g., the command table) from their sources. |
-| `condense <spec>` | Identify load-bearing decisions in the spec, write a self-contained ADR per decision from `templates/adr.md`, then delete the spec. |
+| `condense <spec>` | Triage the spec (load-bearing → ADR; task-specific & code-obvious → drop), write a self-contained ADR per load-bearing decision from `templates/adr.md`, then `git rm` the spec + its plan(s) and `git add` the ADRs in one staging action. |

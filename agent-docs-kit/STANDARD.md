@@ -64,8 +64,9 @@ always loaded; everything else is reached through Tier 0's router.
   make every other file a thin pointer.
 - **Restated code.** Prose that paraphrases the source. It rots; the agent trusts it
   over the code; net negative.
-- **Stale specs in the working tree.** A shipped feature's design spec left in place is
-  a forward-looking document describing a past plan — confusing and token-costly.
-  Extract its durable decisions into ADRs and delete it (git history is the archive).
+- **Stale specs and plans in the working tree.** A shipped feature's design spec — and
+  the implementation plan(s) that planned it — left in place are forward-looking documents
+  describing a past plan: confusing and token-costly. Extract the spec's durable decisions
+  into ADRs and delete the spec *and* its plans (git history is the archive).
 - **Unannotated routers.** A list of links with no "read this when…" forces the agent
   to open files to find out whether they matter.

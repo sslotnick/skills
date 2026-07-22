@@ -27,7 +27,9 @@ We <decision>.
 - <Consequence>.
 
 ## Provenance
-<!-- The originating spec is DELETED from the working tree; git history is the archive.
-     Record the path so the long-form is recoverable. No live link — it won't resolve. -->
+<!-- The originating spec and its implementation plan(s) are DELETED from the working tree;
+     git history is the archive. Record the paths so the long-form is recoverable. No live
+     links — they won't resolve. Omit the plan line if there was no plan. -->
 Originating spec: `<path/to/spec-file.md>` (deleted after condensing;
 recover with `git log --all -- <that path>`).
+Implementation plan(s): `<path/to/plan-file.md>` (deleted after condensing).

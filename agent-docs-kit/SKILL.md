@@ -24,8 +24,9 @@ verb needs them. Don't pull the whole kit into context up front.
 - **Auto-suggest (read-only / low-risk):** `audit`, `update`. Safe to run when asked, and
   safe to *offer* when you notice drift.
 - **Offer but never auto-run (file-mutating):** `bootstrap` (writes many files) and
-  `condense` (deletes a spec). When you detect the trigger — no `AGENTS.md`, or a shipped
-  spec — *offer* it and point the user at the slash command. Do not run it unprompted.
+  `condense` (deletes a spec and its plans). When you detect the trigger — no `AGENTS.md`,
+  or a shipped spec — *offer* it and point the user at the slash command. Do not run it
+  unprompted.
 
 ## Verbs
 
@@ -46,9 +47,16 @@ wire adapters → self-audit against the rubric. Writes many files, so it runs o
 slash command. When no `AGENTS.md` exists, *offer* this and name the command.
 
 ### `condense <spec>` (gated — run via `/docs-kit-condense`)
-Agent-in-the-loop spec condensation. Propose which decisions in `<spec>` are
-*load-bearing*; for each one the user confirms, draft a self-contained ADR from
-`./templates/adr.md` into `docs/adr/NNNN-*.md` (Context restated, Decision,
-Alternatives rejected, Consequences, Provenance recording the spec path); then **delete the
-spec**. The load-bearing judgment stays human/agent-in-the-loop; only the orchestration is
-automated. Deletes a file, so it runs only via the slash command.
+Agent-in-the-loop spec condensation for a **shipped** spec. Triage the spec opinionatedly
+into three buckets — *load-bearing* (a durable rule whose reversal would be a regression
+**and** which is non-derivable from the code → ADR), *task-specific* (scope, steps,
+acceptance criteria → drop, git history is the archive), and *obvious from the code*
+(schema, config, file layout → drop). Default to **not** writing an ADR. Confirm the
+proposed ADR list with the user — that's the one judgment worth a human glance. For each
+confirmed decision, draft a self-contained ADR from `./templates/adr.md` into
+`docs/adr/NNNN-*.md` (Context restated, Decision, Alternatives rejected, Consequences,
+Provenance recording the spec path and any deleted plan paths). Then grep for the
+corresponding implementation plan(s) (plan-shaped files naming/linking the spec), and
+`git rm` the spec + plans while `git add`-ing the new ADRs **as a single staging action,
+without asking** — condensing a shipped spec means deleting it. Finish with a concise
+summary of what was added and deleted. Deletes files, so it runs only via the slash command.
